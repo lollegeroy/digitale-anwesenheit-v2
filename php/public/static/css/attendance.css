@@ -1,0 +1,513 @@
+/* attendance.css - spezifisch für Anwesenheitstabelle */
+body {
+  background: #d9dde5;
+  margin: 10px;
+}
+
+.paper {
+  max-width: 210mm;
+  width: 100%;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 8mm 10mm 15mm;
+  border-radius: 0;
+  position: relative;
+}
+
+/* Mobile Anpassungen */
+@media (max-width: 600px) {
+  .paper {
+    max-width: 100%;
+    padding: 4mm 4mm 10mm;
+  }
+  table {
+    font-size: 0.7rem;
+  }
+  .time-display {
+    min-width: 45px;
+  }
+  .signature-cell {
+    min-width: 65px;
+    padding: 2px 0;
+  }
+  td.signature-td {
+    width: 75px;  /* etwas schmaler auf mobil */
+  }
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.2rem;
+  font-weight: 500;
+  color: #1e293b;
+  border-bottom: 1px solid #b9c7da;
+  padding-bottom: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.role-badge-header {
+  background: #e2eaf3;
+  padding: 0.2rem 1rem;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1f3a5f;
+}
+
+.back-link {
+  font-size: 0.8rem;
+  color: #2c4e7a;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin: 0.8rem 0 0.3rem;
+  position: relative;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  box-shadow: 0 1px 2px #0000001a;
+  min-width: 500px;
+}
+
+th {
+  background: #e6edf5;
+  color: #0b2a41;
+  font-weight: 600;
+  padding: 4px 2px;
+  border: 1px solid #b0c0d3;
+  text-align: center;
+  white-space: nowrap;
+}
+
+td {
+  border: 1px solid #b0c0d3;
+  padding: 3px 1px;
+  text-align: center;
+}
+
+.name-cell {
+  background: #f9fcff;
+  text-align: left;
+  padding-left: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.role-badge {
+  display: none;
+}
+
+.time-display {
+  background: #ffffff;
+  border-radius: 0;
+  padding: 3px 1px;
+  cursor: pointer;
+  display: inline-block;
+  min-width: 52px;
+  border: 1px solid transparent;
+}
+
+.time-display:hover {
+  background: #e7edff;
+  border-color: #6c86b0;
+}
+
+.time-display.filled {
+  font-weight: 500;
+  background: #e2f0e8;
+}
+
+/* Feste Breite für die Unterschriftenspalte */
+td.signature-td {
+  width: 95px;
+}
+
+.signature-cell {
+  cursor: pointer;
+  border-radius: 0;
+  font-weight: 600;
+  padding: 4px 1px;
+  transition: 0.1s;
+  border: 2px solid transparent;
+  display: inline-block;
+  width: 100%;  /* füllt die Zelle aus */
+  min-width: 0;  /* überschreibt eventuelle min-width */
+}
+
+.sig-incomplete {
+  background: #ffe0db;
+  border-color: #c73e2b;
+  color: #6b2c1f;
+}
+
+.sig-ready {
+  background: #deffe0;
+  border-color: #1f8b4c;
+  color: #0b5a2e;
+}
+
+.sig-signed {
+  background: #c6f0cd;
+  border-color: #0f6b3a;
+  color: #0a4627;
+}
+
+.time-input-inline {
+  width: 65px;
+  padding: 2px;
+  border: 2px solid #2563eb;
+  border-radius: 0;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.time-menu {
+  position: absolute;
+  background: white;
+  border: 1px solid #9fb0cc;
+  border-radius: 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  padding: 4px 0;
+  z-index: 200;
+  min-width: 150px;
+}
+
+.time-menu button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  text-align: left;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.time-menu button:hover {
+  background: #f0f4fe;
+}
+
+.time-menu hr {
+  margin: 4px 0;
+  border-top: 1px solid #d2dcec;
+}
+
+.scroll-arrow {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border: 3px solid #1f2b3c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1f2b3c;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: opacity 0.2s, visibility 0.2s;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scroll-arrow.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.scroll-arrow:hover {
+  background: #f0f4fe;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+}
+
+.modal.active {
+  display: flex;
+}
+
+/* ========================================================= */
+/* FULLSCREEN-UNTERSCHRIFT                                   */
+/* ========================================================= */
+.sig-modal.active {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 0;
+  /* Nichts scrollt, nichts zoomt */
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Wenn das Modal offen ist: Body komplett sperren (kein Scroll, kein Zoom) */
+body.sig-modal-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.sig-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: #f1f5f9;
+  color: #0b2a41;
+  font-size: 32px;
+  line-height: 44px;
+  padding: 0;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  touch-action: none;
+}
+.sig-close:active {
+  background: #dbeafe;
+}
+
+.sig-header {
+  flex: 0 0 auto;
+  padding: 14px 64px 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b2a41;
+  border-bottom: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.sig-canvas-wrapper {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  touch-action: none;
+}
+
+#signatureCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  /* Touch wird NUR als Stiftbewegung interpretiert */
+  touch-action: none;
+  -ms-touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Hilfslinie (Unterschriftslinie) */
+.sig-baseline {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 18%;
+  height: 0;
+  border-top: 1px dashed #94a3b8;
+  pointer-events: none;
+}
+
+/* Landscape-Hinweis - nur im Hochformat auf Mobile */
+.sig-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fef3c7;
+  color: #78350f;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid #f59e0b;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  white-space: nowrap;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .sig-hint {
+    opacity: 1;
+  }
+}
+
+.sig-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: #f8fafc;
+  border-top: 1px solid #cbd5e1;
+}
+
+.sig-btn {
+  flex: 1 1 0;
+  min-height: 52px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sig-btn-secondary {
+  background: #e2e8f0;
+  color: #0b2a41;
+}
+.sig-btn-secondary:active {
+  background: #cbd5e1;
+}
+
+.sig-btn-primary {
+  background: #1f2b3c;
+  color: white;
+  border: 2px solid #ffd966;
+}
+.sig-btn-primary:active {
+  background: #0b2a41;
+}
+
+/* Tabellen-Canvas (falls irgendwo noch eins existiert) nicht beeinflussen */
+canvas#signatureCanvas {
+  border: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 6px 18px;
+  border-radius: 0;
+  border: none;
+  background: #e2e8f0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #1f2b3c;
+  color: white;
+}
+
+.send-button-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 150;
+  margin-bottom: 10px;
+}
+
+.send-button {
+  background: #1f2b3c;
+  color: white;
+  border: none;
+  border-radius: 0;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0,20,40,0.5);
+  transform: translateY(100px);
+  transition: transform 0.3s ease-out, background 0.2s;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 2px solid #ffd966;
+}
+
+.send-button.show {
+  transform: translateY(0);
+}
+
+tr.final-row .time-display,
+tr.final-row .signature-cell {
+  pointer-events: none;
+  opacity: 0.7;
+  filter: grayscale(0.3);
+  cursor: default;
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-size: 0.6rem;
+  color: #536b86;
+  text-align: center;
+  border-top: 1px dotted #bac9dd;
+  padding-top: 6px;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .paper {
+    box-shadow: none;
+    padding: 0;
+  }
+  .back-link,
+  .footer-note,
+  .time-menu,
+  .modal,
+  .send-button-container,
+  .toast,
+  .scroll-arrow {
+    display: none;
+  }
+  .time-display {
+    border: none;
+    background: transparent;
+  }
+}/* Fluid desktop layout and mobile person cards. */
+body{margin:0;padding:clamp(12px,2.5vw,28px);min-height:100dvh;background:#e8eef5;align-items:flex-start}
+.paper{width:100%;max-width:1200px;margin:0 auto;padding:clamp(16px,3vw,32px);border-radius:14px;box-shadow:0 8px 28px #17314b16}
+h1{gap:12px;flex-wrap:wrap;font-size:clamp(1.25rem,3vw,1.65rem)}.role-badge-header{border-radius:8px}.back-link{display:inline-block;padding:8px 0;font-size:.9rem}.table-wrapper{max-width:100%}table{font-size:.9rem}th{padding:10px 6px}td{padding:7px 4px}.time-display{padding:9px 5px;min-width:64px;border-radius:6px}.signature-cell{padding:8px 4px;border-radius:6px}.footer-note{font-size:.8rem}.sig-btn{border-radius:8px}.send-button{border-radius:9px}
+@media(max-width:700px){
+ .paper{padding:16px 12px 80px}.table-wrapper{overflow:visible}.scroll-arrow{display:none!important}
+ #attendanceTable,#attendanceTable tbody{display:block;width:100%;min-width:0;box-shadow:none}#attendanceTable thead{display:none}
+ #attendanceTable tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#f8fafc;border:1px solid #d7e3ef;border-radius:12px;margin:12px 0;padding:12px}
+ #attendanceTable td{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:0;padding:0;min-width:0}
+ #attendanceTable .name-cell{grid-column:1/-1;background:none;white-space:normal;font-size:1rem;padding:0 0 4px;font-weight:700}
+ #attendanceTable td[data-field]::before{font-size:.75rem;font-weight:600;color:#536b86;margin-bottom:3px}
+ #attendanceTable td[data-field=checkin]::before{content:'Eintragen'}#attendanceTable td[data-field=break_start]::before{content:'Mittag aus'}#attendanceTable td[data-field=break_end]::before{content:'Mittag ein'}#attendanceTable td[data-field=checkout]::before{content:'Austragen'}
+ #attendanceTable td.signature-td{grid-column:1/-1;width:100%;margin-top:2px}#attendanceTable .time-display{width:100%;min-height:44px;text-align:center;border:1px solid #d5e0eb;display:flex;align-items:center;justify-content:center}#attendanceTable .signature-cell{min-height:44px;text-align:center;display:flex;align-items:center;justify-content:center}
+ .sig-hint{white-space:normal;text-align:center;max-width:90%}.sig-toolbar{gap:6px}.sig-btn{font-size:.85rem;padding:6px}.toast{max-width:95vw;white-space:normal;text-align:center}
+}

@@ -1,0 +1,82 @@
+/* index.css - nur für Rollenauswahl */
+body {
+  background: #e0e5ed;
+  margin: 20px;
+}
+
+.card {
+  max-width: 210mm;
+  width: 100%;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 20mm 15mm;
+  border-radius: 0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.sub {
+  color: #475569;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin: 2rem 0;
+}
+
+.role-btn {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 0;
+  padding: 1.2rem 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #0f172a;
+  cursor: pointer;
+  transition: 0.15s;
+  text-decoration: none;
+  display: block;
+}
+
+.role-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  transform: scale(1.02);
+}
+
+.footer-note {
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  color: #62748c;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 1rem;
+}
+
+.loading {
+  padding: 2rem;
+  color: #62748c;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 10mm 8mm;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .role-btn {
+    font-size: 1.1rem;
+    padding: 1rem 0.3rem;
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Anwesenheit</title>
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/utils.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}">
+</head>
+<body>
+<div class="toast" id="toastMessage">Gesendet</div>
+
+<div class="paper">
+  <h1>
+    <span>Anwesenheit</span>
+    <span class="role-badge-header" id="roleDisplay"></span>
+  </h1>
+  <div style="text-align:left; margin:5px 0 0;">
+    <a href="/" class="back-link">← andere Rolle</a>
+  </div>
+
+  <div class="table-wrapper" id="tableWrapper">
+    <table id="attendanceTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Eintragen</th><th>Mittag aus</th><th>Mittag ein</th><th>Austragen</th><th>Unterschrift</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer-note">
+    Klick auf Zeit · nur Eintragen + Austragen nötig
+  </div>
+</div>
+
+<div class="scroll-arrow" id="scrollArrow">→</div>
+
+<div class="send-button-container">
+  <button class="send-button" id="sendButton">Änderungen senden</button>
+</div>
+
+<div id="timeMenu" class="time-menu" style="display:none;">
+  <button id="autoFillTime">🕒 Automatisch (jetzt)</button>
+  <hr>
+  <button id="manualTimeEntry">✏️ Manuell</button>
+</div>
+
+<div id="signatureModal" class="modal sig-modal">
+  <button id="cancelSignature" class="sig-close" aria-label="Schliessen">&times;</button>
+  <div class="sig-header">
+    <span id="sigPersonName">Unterschrift</span>
+  </div>
+  <div class="sig-canvas-wrapper">
+    <canvas id="signatureCanvas"></canvas>
+    <div class="sig-baseline"></div>
+    <div class="sig-hint" id="sigRotateHint">Handy querlegen fuer mehr Platz</div>
+  </div>
+  <div class="sig-toolbar">
+    <button id="clearSignature" class="sig-btn sig-btn-secondary">Loeschen</button>
+    <button id="undoSignature" class="sig-btn sig-btn-secondary">Rueckgaengig</button>
+    <button id="saveSignature" class="sig-btn sig-btn-primary">Bestaetigen</button>
+  </div>
+</div>
+
+<!-- Module in der richtigen Reihenfolge -->
+<script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+<script src="{{ url_for('static', filename='js/toast.js') }}"></script>
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/attendance.js') }}"></script>
+</body>
+</html>

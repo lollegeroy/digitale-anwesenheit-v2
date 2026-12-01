@@ -1,0 +1,7 @@
+services:
+  attendance:
+    environment:
+      ATTENDANCE_SHUTDOWN_ENABLED: "1"
+      ATTENDANCE_SHUTDOWN_MODE: file
+    volumes:
+      - /run/attendance-poweroff:/run/attendance-poweroff

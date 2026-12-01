@@ -1,0 +1,37 @@
+NUTZUNGSLIZENZ - Digitale Anwesenheit
+
+Stand: April 2026
+
+1. NUTZUNGSRECHT
+Diese Software ("Digitale Anwesenheit") wird ausschliesslich fuer den internen
+Gebrauch bei Veranstaltungen, Proben, Teamtreffen und aehnlichen Anlaessen
+bereitgestellt. Eine kommerzielle Weitergabe oder Weiterverkauf ist nicht
+gestattet.
+
+2. KEINE RECHTSVERBINDLICHKEIT
+Die in dieser Software erfassten digitalen Unterschriften sind KEINE
+qualifizierten elektronischen Signaturen im Sinne der eIDAS-Verordnung (EU).
+Sie dienen ausschliesslich der organisatorischen Dokumentation und haben
+keinen formellen Beweiswert. Der Betreiber ist dafuer verantwortlich, die
+Teilnehmer darueber zu informieren.
+
+3. DATENSCHUTZ
+Der Betreiber dieser Software ist fuer die Einhaltung der DSGVO
+verantwortlich. Es werden IP-Adressen, User-Agents und Anwesenheitszeiten
+der Teilnehmer gespeichert. Der Betreiber muss sicherstellen, dass:
+  - Teilnehmer ueber die Datenerfassung informiert werden
+  - Die Daten nur fuer den vorgesehenen Zweck verwendet werden
+  - Die Daten nach Ablauf des Aufbewahrungszwecks geloescht werden
+
+4. HAFTUNGSAUSSCHLUSS
+Die Software wird "wie besehen" ohne jegliche Gewaehrleistung bereitgestellt.
+Der Entwickler uebernimmt keine Haftung fuer Schaeden, die durch die Nutzung
+der Software entstehen, einschliesslich Datenverlust oder Fehlfunktionen.
+
+5. NETZWERKBETRIEB
+Die Software startet einen Webserver im lokalen Netzwerk. Der Betreiber ist
+dafuer verantwortlich, dass der Server nur in vertrauenswuerdigen Netzwerken
+betrieben wird. Es wird keine Verschluesselung (HTTPS) verwendet.
+
+Mit der Installation und Nutzung dieser Software erklaeren Sie sich mit
+diesen Bedingungen einverstanden.

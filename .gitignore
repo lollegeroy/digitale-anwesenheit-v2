@@ -1,0 +1,78 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ==============================
+# Nuitka-Build
+# ==============================
+build/
+*.build/
+*.dist/
+*.onefile-build/
+
+# ==============================
+# InnoSetup-Output
+# ==============================
+Output/
+installer/Output/
+*.exe
+!docs/*.exe
+
+# ==============================
+# Laufzeit-Daten (werden zur Laufzeit in %USERPROFILE%\Documents\Anwesenheit\ angelegt)
+# Nur falls ein Dev versehentlich im Repo entwickelt:
+# ==============================
+attendance_data.json
+attendance_log.json
+export_log.json
+attendance_report*.pdf
+qr_code.png
+persons.json
+
+# ==============================
+# IDE / OS
+# ==============================
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Logs
+# ==============================
+*.log
+
+php/vendor/
+php/var/
+
+# Private Laufzeitdaten und lokale Exporte
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.xlsx
+*.xls
+.env
+.env.*
+!.env.example
+backups/
+*.pem
+*.key
+*.xlsm
+*.csv
+*.tsv
+*.pdf
+!docs/Anwesenheit_Dokumentation.pdf

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for an attendance server poweroff request
+
+[Path]
+PathExists=/run/attendance-poweroff/request
+Unit=attendance-poweroff.service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anwesenheit · Rolle wählen</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/utils.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+<div class="card">
+  <h1>Digitale Anwesenheit</h1>
+  <div class="sub">Wähle deine Rolle</div>
+  <div class="role-grid" id="roleGrid">
+    <div class="loading">Lade Rollen...</div>
+  </div>
+  <div class="footer-note">
+    Klick auf deine Rolle – dann kannst du Zeiten eintragen und unterschreiben.
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+<script src="{{ url_for('static', filename='js/toast.js') }}"></script>
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>

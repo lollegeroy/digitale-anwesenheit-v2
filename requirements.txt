@@ -1,0 +1,7 @@
+Flask
+reportlab
+Pillow
+Werkzeug
+Nuitka
+Zstandard
+qrcode

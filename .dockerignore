@@ -1,0 +1,7 @@
+.git
+php/vendor
+php/var
+**/__pycache__
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
